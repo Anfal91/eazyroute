@@ -1,0 +1,89 @@
+import { Hero } from "../components/Hero";
+import { DemoSection } from "../components/DemoSection";
+import { WhyChoose } from "../components/WhyChoose";
+import { ModulesSection } from "../components/ModulesSection";
+import { PricingSection } from "../components/PricingSection";
+
+export function LandingPage() {
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-lg z-50 border-b border-gray-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16 sm:h-20">
+            <div className="flex items-center">
+              <a href="/">
+                <img 
+                  src="https://res.cloudinary.com/dql8xbmqj/image/upload/v1770393502/PNG_vmphjl.png" 
+                  alt="EazyRoute 11" 
+                  className="h-8 sm:h-10 md:h-12 w-auto"
+                />
+              </a>
+            </div>
+            <div className="hidden md:flex space-x-4 lg:space-x-8">
+              <button onClick={() => scrollToSection('demo')} className="text-sm lg:text-base text-gray-700 hover:text-primary transition-colors font-medium">Demo</button>
+              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-gray-700 hover:text-primary transition-colors font-medium">Features</button>
+              <button onClick={() => scrollToSection('modules')} className="text-sm lg:text-base text-gray-700 hover:text-primary transition-colors font-medium">Modules</button>
+              <button onClick={() => scrollToSection('pricing')} className="text-sm lg:text-base text-gray-700 hover:text-primary transition-colors font-medium">Pricing</button>
+            </div>
+            <button className="bg-gradient-to-r from-primary to-[#4a78c9] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl hover:shadow-lg transition-all transform hover:scale-105 font-medium text-sm sm:text-base">
+              Get Started
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-16 sm:pt-20">
+        <Hero />
+        <DemoSection />
+        <WhyChoose />
+        <ModulesSection />
+        <PricingSection />
+        
+        {/* Footer */}
+        <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white py-12 sm:py-16 mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-8 sm:mb-12">
+              <div className="sm:col-span-2">
+                <img 
+                  src="https://res.cloudinary.com/dql8xbmqj/image/upload/v1770393502/PNG_vmphjl.png" 
+                  alt="EazyRoute 11" 
+                  className="h-10 sm:h-12 w-auto mb-4 sm:mb-6 brightness-0 invert"
+                />
+                <p className="text-gray-400 text-base sm:text-lg mb-4 sm:mb-6">Empowering Business with Effortless Automation</p>
+                <p className="text-gray-500 text-sm">Democratize financial automation for businesses of all sizes.</p>
+              </div>
+              <div>
+                <h4 className="mb-4 sm:mb-6 text-base sm:text-lg">Quick Links</h4>
+                <ul className="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
+                  <li><button onClick={() => scrollToSection('demo')} className="hover:text-white transition-colors">Demo</button></li>
+                  <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition-colors">Features</button></li>
+                  <li><button onClick={() => scrollToSection('modules')} className="hover:text-white transition-colors">Modules</button></li>
+                  <li><button onClick={() => scrollToSection('pricing')} className="hover:text-white transition-colors">Pricing</button></li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="mb-4 sm:mb-6 text-base sm:text-lg">Contact</h4>
+                <p className="text-gray-400 mb-4 text-sm sm:text-base">Ready to automate your business?</p>
+                <button className="bg-gradient-to-r from-primary to-[#4a78c9] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl hover:shadow-lg transition-all transform hover:scale-105 text-sm sm:text-base">
+                  Contact Us
+                </button>
+              </div>
+            </div>
+            <div className="border-t border-gray-700 pt-6 sm:pt-8 text-center text-gray-400 text-sm">
+              <p>&copy; 2026 EazyRoute 11 Pvt Ltd. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
