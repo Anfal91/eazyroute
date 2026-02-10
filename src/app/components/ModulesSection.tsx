@@ -39,30 +39,43 @@ export function ModulesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {displayedModules.map((module, index) => {
             const ModuleIcon = module.icon;
+            // Create border color from gradient
+            const getBorderColor = (gradient: string) => {
+              if (gradient.includes('325eae')) return 'border-[#325eae]/40';
+              if (gradient.includes('5fb376')) return 'border-[#5fb376]/40';
+              if (gradient.includes('ef4444')) return 'border-[#ef4444]/40';
+              if (gradient.includes('f59e0b')) return 'border-[#f59e0b]/40';
+              if (gradient.includes('8b5cf6')) return 'border-[#8b5cf6]/40';
+              if (gradient.includes('ec4899')) return 'border-[#ec4899]/40';
+              if (gradient.includes('06b6d4')) return 'border-[#06b6d4]/40';
+              return 'border-gray-300/40';
+            };
+            
             return (
               <Link
                 key={index}
                 to={`/module/${module.id}`}
-                className="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-transparent overflow-hidden cursor-pointer"
+                className={`group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 ${getBorderColor(module.color)} hover:border-opacity-70 overflow-hidden cursor-pointer`}
               >
-                {/* Gradient background on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${module.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+                {/* Animated background glow */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${module.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
+                <div className={`absolute -top-12 -right-12 w-32 h-32 bg-gradient-to-br ${module.color} opacity-10 rounded-full blur-2xl group-hover:opacity-20 transition-opacity duration-500`}></div>
                 
                 {/* Content */}
                 <div className="relative z-10">
                   {/* Icon */}
-                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${module.color} mb-4 shadow-md group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300`}>
+                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${module.color} mb-4 shadow-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
                     <ModuleIcon className="w-6 h-6 text-white" />
                   </div>
 
                   {/* Module Name */}
-                  <h3 className="text-sm font-semibold text-gray-900 group-hover:text-white transition-colors duration-300 leading-tight">
+                  <h3 className="text-sm font-bold text-gray-800 group-hover:text-gray-900 transition-colors duration-300 leading-tight">
                     {module.name}
                   </h3>
                 </div>
 
                 {/* Shine effect */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-gradient-to-r from-transparent via-white to-transparent transform -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-1000"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               </Link>
             );
           })}

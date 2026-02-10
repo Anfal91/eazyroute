@@ -50,31 +50,32 @@ export function WhyChoose() {
           {features.map((feature, index) => (
             <div 
               key={index}
-              className="group relative bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-transparent overflow-hidden"
+              className={`group relative bg-gradient-to-br ${feature.gradient} bg-opacity-10 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 border-2 border-white/50 hover:border-white/80 overflow-hidden backdrop-blur-sm`}
             >
-              {/* Gradient overlay on hover */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+              {/* Animated background effect */}
+              <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className={`absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br ${feature.gradient} opacity-20 rounded-full blur-3xl group-hover:opacity-30 transition-opacity duration-500`}></div>
               
               {/* Content */}
               <div className="relative">
                 {/* Icon */}
-                <div className={`inline-flex p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-br ${feature.gradient} mb-4 sm:mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <feature.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
+                <div className={`inline-flex p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white shadow-xl mb-4 sm:mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                  <feature.icon className={`w-6 h-6 sm:w-8 sm:h-8 text-[#325eae]`} />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl sm:text-2xl mb-3 sm:mb-4 text-gray-900 group-hover:text-[#325eae] transition-colors">
+                <h3 className="text-xl sm:text-2xl mb-3 sm:mb-4 text-white font-bold group-hover:text-white transition-colors drop-shadow-lg">
                   {feature.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-white/90 leading-relaxed font-medium">
                   {feature.description}
                 </p>
               </div>
 
-              {/* Corner decoration */}
-              <div className={`absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-10 blur-2xl transition-opacity duration-300`}></div>
+              {/* Shine effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
             </div>
           ))}
         </div>
