@@ -1,7 +1,7 @@
 
-  # Create Aesthetic Landing Page
+  # Eazyroute
 
-  This is a code bundle for Create Aesthetic Landing Page. The original project is available at https://www.figma.com/design/0rVQNopPbZPPb5kLaNZEfO/Create-Aesthetic-Landing-Page.
+  This is a code bundle for Eazyroute. The original project is available at https://www.figma.com/design/0rVQNopPbZPPb5kLaNZEfO/Eazyroute.
 
   ## Running the code
 

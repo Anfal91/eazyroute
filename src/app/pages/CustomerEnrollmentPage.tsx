@@ -454,11 +454,11 @@ export function CustomerEnrollmentPage() {
                     />
                     <span className="text-sm text-gray-700">
                       I accept the{" "}
-                      <Link to="/terms-and-conditions" target="_blank" className="text-[#325eae] hover:underline font-medium">
+                      <Link to="/terms-and-conditions" className="text-[#325eae] hover:underline font-medium">
                         Terms & Conditions
                       </Link>{" "}
                       and{" "}
-                      <Link to="/privacy-policy" target="_blank" className="text-[#325eae] hover:underline font-medium">
+                      <Link to="/privacy-policy" className="text-[#325eae] hover:underline font-medium">
                         Privacy Policy
                       </Link>
                       . I authorize EazyRoute 11 and {verifiedProfile.name} to process my payment.
