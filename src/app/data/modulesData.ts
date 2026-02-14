@@ -318,26 +318,6 @@ export const modulesData: ModuleData[] = [
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
-    id: "milk-newspaper",
-    icon: Milk,
-    name: "Milk & Newspaper Delivery Manager",
-    color: "from-yellow-500 to-yellow-600",
-    title: "Milk & Newspaper Delivery System",
-    description: "Manage daily delivery subscriptions with automated billing, route planning, and customer communication.",
-    detailedDescription: "Optimize your daily delivery business with our specialized management system. Handle subscriptions, automate daily billing, plan delivery routes, track deliveries, manage customer pauses, and maintain delivery staff records. Ideal for milk dairies, newspaper vendors, and daily delivery services.",
-    features: [
-      "Subscription and recurring billing",
-      "Daily delivery tracking",
-      "Route optimization",
-      "Vacation pause management",
-      "Delivery staff management",
-      "Customer notification system",
-      "Payment collection tracking"
-    ],
-    image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200&h=675&fit=crop",
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ"
-  },
-  {
     id: "water-supply",
     icon: Droplet,
     name: "Water Jar Supply Chain",

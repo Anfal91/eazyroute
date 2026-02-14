@@ -51,7 +51,7 @@ export function Hero({ onGetStarted }: HeroProps) {
 
           {/* Subheadline */}
           <p className="text-base sm:text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8 sm:mb-10 leading-relaxed px-4">
-            Democratize financial automation for your business. From gyms to NGOs, we provide 
+            Democratize financial automation for your business. We provide 
             transparent, secure, and simple recurring payment solutions.
           </p>
 
